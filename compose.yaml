@@ -1,0 +1,24 @@
+services:
+  web:
+    build: .
+    container_name: love-calculator
+    ports:
+      - "5000:5000"
+    volumes:
+      - love-data:/app/data
+    depends_on:
+      - redis
+    networks:
+      - love-network
+
+  redis:
+    image: redis:alpine
+    container_name: love-redis
+    networks:
+      - love-network
+
+volumes:
+  love-data:
+
+networks:
+  love-network:
